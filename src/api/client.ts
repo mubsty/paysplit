@@ -69,4 +69,6 @@ export const api = {
   transactions: () => apiRequest<any>('/api/v1/transactions'),
   notifications: () => apiRequest<any>('/api/v1/notifications'),
   profile: () => apiRequest<any>('/api/v1/users/me/profile'),
+  kycStatus: () => apiRequest<any>('/api/v1/kyc/status'),
+  kycCountries: () => apiRequest<any>('/api/v1/kyc/countries'),
 }

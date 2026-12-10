@@ -8,20 +8,23 @@ export function Dashboard() {
   const [transactions, setTransactions] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [setupProgress, setSetupProgress] = useState<any>(null)
   const [running, setRunning] = useState(false)
 
   const load = async () => {
     setLoading(true); setError('')
     try {
-      const [dash, activity] = await Promise.all([api.dashboard(), api.transactions()])
+      const [dash, activity, setup] = await Promise.all([api.dashboard(), api.transactions(), api.setupProgress()])
       setSummary(dash)
       setTransactions(Array.isArray(activity) ? activity : activity?.items || activity?.data || [])
+      setSetupProgress(setup)
     } catch (e: any) { setError(e.message || 'Could not load your dashboard') }
     finally { setLoading(false) }
   }
   useEffect(() => { load() }, [])
 
   const runNow = async () => {
+    if (running) return
     setRunning(true)
     try {
       await api.runSplits()
@@ -42,7 +45,7 @@ export function Dashboard() {
   return (
     <>
       <div className="page-heading"><div><p className="eyebrow">OVERVIEW</p><h1>Good morning</h1></div><button className="primary-button small" onClick={runNow} disabled={running}>{running ? 'Running…' : 'Run split now'}</button></div>
-      {summary?.partition && <div className="alert success">Your account setup is in progress.</div>}
+      {(summary?.partition || setupProgress?.progress?.percent < 100) && <div className="alert success">Complete your account setup. <Link to="/setup">Continue setup</Link></div>}
       <section className="metric-grid" aria-label="Account summary">
         <article className="metric-card dark"><p>Salary balance</p><strong>{formatKobo(salaryBalance)}</strong><span>Available to split</span></article>
         <article className="metric-card"><p>Monthly allocation</p><strong>{formatKobo(allocated)}</strong><span>Across active rules</span></article>
