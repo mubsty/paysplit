@@ -19,9 +19,15 @@ export function Transactions(){return <DataPage title="Transactions" eyebrow="FI
 export function Notifications(){return <DataPage title="Notifications" eyebrow="UPDATES" loader={api.notifications} type="notification"/>}
 
 export function Settings(){
- const [profile,setProfile]=useState<any>(null);const [loading,setLoading]=useState(true);const [error,setError]=useState('')
- useEffect(()=>{api.profile().then(setProfile).catch((e:any)=>setError(e.message)).finally(()=>setLoading(false))},[])
+ const [profile,setProfile]=useState<any>(null)
+ const [preferences,setPreferences]=useState({push:true,sms:false,email:true})
+ const [loading,setLoading]=useState(true)
+ const [error,setError]=useState('')
+ const [success,setSuccess]=useState('')
+ const [saving,setSaving]=useState(false)
+ useEffect(()=>{Promise.all([api.profile(),api.notificationPreferences()]).then(([profileData,preferenceData])=>{setProfile(profileData);setPreferences(preferenceData?.push !== undefined ? preferenceData : {push:true,sms:false,email:true})}).catch((e:any)=>setError(e.message)).finally(()=>setLoading(false))},[])
+ const savePreferences=async()=>{if(saving)return;setSaving(true);setError('');setSuccess('');try{await api.updateNotificationPreferences(preferences);setSuccess('Notification preferences saved')}catch(e:any){setError(e.message||'Could not save preferences')}finally{setSaving(false)}}
  if(loading)return <div className="state-card"><div className="spinner"></div><p>Loading settings…</p></div>
- if(error)return <div className="state-card"><div className="state-icon">!</div><h2>Couldn’t load settings</h2><p>{error}</p></div>
- return <><div className="page-heading"><div><p className="eyebrow">ACCOUNT</p><h1>Settings</h1></div></div><section className="panel-card settings-card"><h2>Profile</h2><div className="settings-grid"><div><span>Full name</span><strong>{profile?.firstName||'—'} {profile?.lastName||''}</strong></div><div><span>Email</span><strong>{profile?.email||'—'}</strong></div><div><span>Phone</span><strong>{profile?.phoneNumber||'—'}</strong></div><div><span>Member since</span><strong>{profile?.memberSince?new Date(profile.memberSince).toLocaleDateString(): '—'}</strong></div></div></section></>
+ if(error&&!profile)return <div className="state-card"><div className="state-icon">!</div><h2>Couldn’t load settings</h2><p>{error}</p></div>
+ return <><div className="page-heading"><div><p className="eyebrow">ACCOUNT</p><h1>Settings</h1></div></div>{success&&<div className="alert success" role="status">{success}</div>}{error&&<div className="alert error" role="alert">{error}</div>}<section className="panel-card settings-card"><h2>Profile</h2><div className="settings-grid"><div><span>Full name</span><strong>{profile?.firstName||'—'} {profile?.lastName||''}</strong></div><div><span>Email</span><strong>{profile?.email||'—'}</strong></div><div><span>Phone</span><strong>{profile?.phoneNumber||'—'}</strong></div><div><span>Member since</span><strong>{profile?.memberSince?new Date(profile.memberSince).toLocaleDateString(): '—'}</strong></div></div></section><section className="panel-card settings-card" style={{marginTop:'16px'}}><h2>Notifications</h2><div className="form-grid">{(['push','sms','email'] as const).map(channel=><label className="check-label" key={channel}><input type="checkbox" checked={preferences[channel]} onChange={e=>setPreferences({...preferences,[channel]:e.target.checked})}/>{channel.toUpperCase()}</label>)}</div><div className="modal-actions"><button className="primary-button" onClick={savePreferences} disabled={saving}>{saving?'Saving…':'Save preferences'}</button></div></section></>
 }

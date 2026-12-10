@@ -77,4 +77,15 @@ export const api = {
   banks: () => apiRequest<any>('/api/v1/banks'),
   resolveBeneficiary: (body: { bankCode: string; accountNumber: string }) => apiRequest<any>('/api/v1/beneficiaries/resolve', { method: 'POST', body: JSON.stringify(body) }),
   createBeneficiary: (body: any) => apiRequest<any>('/api/v1/beneficiaries', { method: 'POST', body: JSON.stringify(body) }),
+  notificationPreferences: () => apiRequest<any>('/api/v1/users/me/notification-preferences'),
+  updateNotificationPreferences: (body: any) => apiRequest<any>('/api/v1/users/me/notification-preferences', { method: 'PUT', body: JSON.stringify(body) }),
+  changePassword: (body: any) => apiRequest<any>('/api/v1/auth/password/change', { method: 'POST', body: JSON.stringify(body) }),
+  downloadTransactions: async () => {
+    const token = getToken()
+    const response = await fetch(`${API_URL}/api/v1/transactions/export`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    })
+    if (!response.ok) throw new ApiError(response.status, 'Could not export statement')
+    return response.blob()
+  },
 }
