@@ -6,8 +6,11 @@ import { Login } from './pages/Login'
 import { Signup } from './pages/Signup'
 import { ForgotPassword } from './pages/ForgotPassword'
 import { Dashboard } from './pages/Dashboard'
+import { Setup } from './pages/Setup'
 import { SplitRules } from './pages/SplitRules'
-import { Wallets, Beneficiaries, Transactions, Notifications, Settings } from './pages/DataPages'
+import { Wallets } from './pages/Wallets'
+import { Beneficiaries } from './pages/Beneficiaries'
+import { Transactions, Notifications, Settings } from './pages/DataPages'
 
 export default function App() {
   return (
@@ -26,6 +29,7 @@ export default function App() {
               <Route path="/transactions" element={<Transactions />} />
               <Route path="/notifications" element={<Notifications />} />
               <Route path="/settings" element={<Settings />} />
+              <Route path="/setup" element={<Setup />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/login" replace />} />

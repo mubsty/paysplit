@@ -71,4 +71,10 @@ export const api = {
   profile: () => apiRequest<any>('/api/v1/users/me/profile'),
   kycStatus: () => apiRequest<any>('/api/v1/kyc/status'),
   kycCountries: () => apiRequest<any>('/api/v1/kyc/countries'),
+  walletCategories: () => apiRequest<any>('/api/v1/categories'),
+  walletAccentColors: () => apiRequest<any>('/api/v1/wallets/accent-colors'),
+  createWallet: (body: any) => apiRequest<any>('/api/v1/wallets', { method: 'POST', body: JSON.stringify(body) }),
+  banks: () => apiRequest<any>('/api/v1/banks'),
+  resolveBeneficiary: (body: { bankCode: string; accountNumber: string }) => apiRequest<any>('/api/v1/beneficiaries/resolve', { method: 'POST', body: JSON.stringify(body) }),
+  createBeneficiary: (body: any) => apiRequest<any>('/api/v1/beneficiaries', { method: 'POST', body: JSON.stringify(body) }),
 }
