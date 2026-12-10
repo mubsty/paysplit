@@ -8,6 +8,7 @@ import { ForgotPassword } from './pages/ForgotPassword'
 import { Dashboard } from './pages/Dashboard'
 import { Setup } from './pages/Setup'
 import { SplitRules } from './pages/SplitRules'
+import { SplitRuns } from './pages/SplitRuns'
 import { Wallets } from './pages/Wallets'
 import { Beneficiaries } from './pages/Beneficiaries'
 import { Transactions, Notifications, Settings } from './pages/DataPages'
@@ -26,6 +27,7 @@ export default function App() {
               <Route path="/wallets" element={<Wallets />} />
               <Route path="/beneficiaries" element={<Beneficiaries />} />
               <Route path="/split-rules" element={<SplitRules />} />
+              <Route path="/split-runs" element={<SplitRuns />} />
               <Route path="/transactions" element={<Transactions />} />
               <Route path="/notifications" element={<Notifications />} />
               <Route path="/settings" element={<Settings />} />
