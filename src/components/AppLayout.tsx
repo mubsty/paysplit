@@ -7,7 +7,8 @@ const links = [
   ['Dashboard', '/dashboard', '⌂'], ['Wallets', '/wallets', '◫'],
   ['Beneficiaries', '/beneficiaries', '◎'], ['Split Rules', '/split-rules', '⑂'],
   ['Transactions', '/transactions', '↔'], ['Notifications', '/notifications', '♢'],
-  ['Account Setup', '/account-setup', '⚙'],
+  ['Split Runs', '/split-runs', '◷'], ['Account Setup', '/setup', '⚙'],
+  ['Identity Verification', '/kyc', '✓'],
 ]
 
 export function AppLayout() {

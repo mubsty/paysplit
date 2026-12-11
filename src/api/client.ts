@@ -71,14 +71,11 @@ export const api = {
   profile: () => apiRequest<any>('/api/v1/users/me/profile'),
   kycStatus: () => apiRequest<any>('/api/v1/kyc/status'),
   kycCountries: () => apiRequest<any>('/api/v1/kyc/countries'),
-  walletCategories: () => apiRequest<any>('/api/v1/categories'),
-  walletAccentColors: () => apiRequest<any>('/api/v1/wallets/accent-colors'),
-  createWallet: (body: any) => apiRequest<any>('/api/v1/wallets', { method: 'POST', body: JSON.stringify(body) }),
-  banks: () => apiRequest<any>('/api/v1/banks'),
-  resolveBeneficiary: (body: { bankCode: string; accountNumber: string }) => apiRequest<any>('/api/v1/beneficiaries/resolve', { method: 'POST', body: JSON.stringify(body) }),
-  createBeneficiary: (body: any) => apiRequest<any>('/api/v1/beneficiaries', { method: 'POST', body: JSON.stringify(body) }),
-  notificationPreferences: () => apiRequest<any>('/api/v1/users/me/notification-preferences'),
-  updateNotificationPreferences: (body: any) => apiRequest<any>('/api/v1/users/me/notification-preferences', { method: 'PUT', body: JSON.stringify(body) }),
+  kycProfile: (body: { countryCode: string; phoneNumber: string }) => apiRequest<any>('/api/v1/kyc/profile', { method: 'PUT', body: JSON.stringify(body) }),
+  kycNigeria: (body: { method: string; idNumber: string }) => apiRequest<any>('/api/v1/kyc/identity/nigeria', { method: 'POST', body: JSON.stringify(body) }),
+  kycInternational: (body: { documentType: string; front: string; back?: string }) => apiRequest<any>('/api/v1/kyc/identity/international', { method: 'POST', body: JSON.stringify(body) }),
+  kycLiveness: (body: { selfie: string }) => apiRequest<any>('/api/v1/kyc/liveness', { method: 'POST', body: JSON.stringify(body) }),
+  updatePersonalDetails: (body: { firstName?: string; lastName?: string; phoneNumber?: string }) => apiRequest<any>('/api/v1/users/me', { method: 'PATCH', body: JSON.stringify(body) }),
   changePassword: (body: any) => apiRequest<any>('/api/v1/auth/password/change', { method: 'POST', body: JSON.stringify(body) }),
   downloadTransactions: async () => {
     const token = getToken()
@@ -88,4 +85,12 @@ export const api = {
     if (!response.ok) throw new ApiError(response.status, 'Could not export statement')
     return response.blob()
   },
+  walletCategories: () => apiRequest<any>('/api/v1/categories'),
+  walletAccentColors: () => apiRequest<any>('/api/v1/wallets/accent-colors'),
+  createWallet: (body: any) => apiRequest<any>('/api/v1/wallets', { method: 'POST', body: JSON.stringify(body) }),
+  banks: () => apiRequest<any>('/api/v1/banks'),
+  resolveBeneficiary: (body: { bankCode: string; accountNumber: string }) => apiRequest<any>('/api/v1/beneficiaries/resolve', { method: 'POST', body: JSON.stringify(body) }),
+  createBeneficiary: (body: any) => apiRequest<any>('/api/v1/beneficiaries', { method: 'POST', body: JSON.stringify(body) }),
+  notificationPreferences: () => apiRequest<any>('/api/v1/users/me/notification-preferences'),
+  updateNotificationPreferences: (body: any) => apiRequest<any>('/api/v1/users/me/notification-preferences', { method: 'PUT', body: JSON.stringify(body) }),
 }

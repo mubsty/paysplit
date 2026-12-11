@@ -12,6 +12,7 @@ import { SplitRuns } from './pages/SplitRuns'
 import { Wallets } from './pages/Wallets'
 import { Beneficiaries } from './pages/Beneficiaries'
 import { Transactions, Notifications, Settings } from './pages/DataPages'
+import { Kyc } from './pages/Kyc'
 
 export default function App() {
   return (
@@ -32,6 +33,7 @@ export default function App() {
               <Route path="/notifications" element={<Notifications />} />
               <Route path="/settings" element={<Settings />} />
               <Route path="/setup" element={<Setup />} />
+              <Route path="/kyc" element={<Kyc />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/login" replace />} />
