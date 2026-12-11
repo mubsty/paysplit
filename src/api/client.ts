@@ -93,4 +93,6 @@ export const api = {
   createBeneficiary: (body: any) => apiRequest<any>('/api/v1/beneficiaries', { method: 'POST', body: JSON.stringify(body) }),
   notificationPreferences: () => apiRequest<any>('/api/v1/users/me/notification-preferences'),
   updateNotificationPreferences: (body: any) => apiRequest<any>('/api/v1/users/me/notification-preferences', { method: 'PUT', body: JSON.stringify(body) }),
+  readNotification: (id: string) => apiRequest<any>(`/api/v1/notifications/${id}/read`, { method: 'POST' }),
+  readAllNotifications: () => apiRequest<any>('/api/v1/notifications/read-all', { method: 'POST' }),
 }
