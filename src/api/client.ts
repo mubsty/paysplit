@@ -24,7 +24,9 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
   const token = getToken()
   if (token) headers.set('Authorization', `Bearer ${token}`)
 
-  const response = await fetch(`${API_URL}${path}`, { ...init, headers })
+  const response = await fetch(`${API_URL}${path}`, { ...init, headers }).catch(() => {
+    throw new ApiError(0, 'Network unavailable. Check your connection and try again.')
+  })
   const text = await response.text()
   let data: any = null
   if (text) {

@@ -3,11 +3,13 @@ import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 
 export function Signup() {
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '' })
+  const [form, setForm] = useState({ firstName: '', lastName: '', email: sessionStorage.getItem('paysplit_signup_email') || '' })
   const [code, setCode] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
-  const [step, setStep] = useState<'details' | 'verify' | 'password'>('details')
+  const [step, setStep] = useState<'details' | 'verify' | 'password'>(
+    sessionStorage.getItem('paysplit_signup_email') ? 'verify' : 'details'
+  )
   const [setupToken, setSetupToken] = useState('')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)

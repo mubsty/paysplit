@@ -21,7 +21,14 @@ export function Login() {
       const data = await api.login({ email, password, rememberMe })
       setToken(data.accessToken)
       navigate('/dashboard')
-    } catch (e: any) { setError(e.message || 'Unable to sign in') }
+    } catch (e: any) {
+      if (e.code === 'ACCOUNT_SETUP_INCOMPLETE') {
+        sessionStorage.setItem('paysplit_signup_email', email)
+        navigate('/signup')
+        return
+      }
+      setError(e.message || 'Unable to sign in')
+    }
     finally { setSubmitting(false) }
   }
 
