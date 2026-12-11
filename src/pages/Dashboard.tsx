@@ -10,6 +10,7 @@ export function Dashboard() {
   const [error, setError] = useState('')
   const [setupProgress, setSetupProgress] = useState<any>(null)
   const [running, setRunning] = useState(false)
+  const [runError, setRunError] = useState('')
 
   const load = async () => {
     setLoading(true); setError('')
@@ -26,9 +27,13 @@ export function Dashboard() {
   const runNow = async () => {
     if (running) return
     setRunning(true)
+    setError('')
+    setRunError('')
     try {
       await api.runSplits()
-      load()
+      await load()
+    } catch (e: any) {
+      setError(e.message || 'Could not run split')
     } finally {
       setRunning(false)
     }
@@ -45,6 +50,7 @@ export function Dashboard() {
   return (
     <>
       <div className="page-heading"><div><p className="eyebrow">OVERVIEW</p><h1>Good morning</h1></div><button className="primary-button small" onClick={runNow} disabled={running}>{running ? 'Running…' : 'Run split now'}</button></div>
+      {error && <div className="alert error">{runError || error}</div>}
       {(summary?.partition || setupProgress?.progress?.percent < 100) && <div className="alert success">Complete your account setup. <Link to="/setup">Continue setup</Link></div>}
       <section className="metric-grid" aria-label="Account summary">
         <article className="metric-card dark"><p>Salary balance</p><strong>{formatKobo(salaryBalance)}</strong><span>Available to split</span></article>
